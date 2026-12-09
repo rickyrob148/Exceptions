@@ -17,8 +17,51 @@ char character(char start, int offset) {
 	int target = start + offset;
 	
 	if (upper && (target < 'A' || target > 'Z') ||
-		lower && (target < 'a' || target < 'z'))
+		lower && (target < 'a' || target > 'z'))
 		throw invaildRangeException();
 	
 	return target;
+}
+
+int main()
+{
+	try {
+		cout << character('A', -1) << endl;
+	}
+	catch (invaildCharException) {
+		cout << "invaildCharException" << endl;
+	}
+	catch (invaildRangeException) {
+		cout << "invaildRangeException" << endl;
+	}
+	try {
+		cout << character('c', 6) << endl;
+	}
+	catch (invaildCharException) {
+		cout << "invaildCharException" << endl;
+	}
+	catch (invaildRangeException) {
+		cout << "invaildRangeException" << endl;
+	}
+	try {
+		cout << character(5, -3) << endl;
+	}
+	catch (invaildCharException) {
+		cout << "invaildCharException" << endl;
+	}
+	catch (invaildRangeException) {
+		cout << "invaildRangeException" << endl;
+	}
+	try {
+		cout << character('Z', -1) << endl;
+	}
+	catch (invaildCharException) {
+		cout << "invaildCharException" << endl;
+	}
+	catch (invaildRangeException) {
+		cout << "invaildRangeException" << endl;
+	}
+
+	
+
 }
